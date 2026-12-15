@@ -4,199 +4,364 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Varad Namdev Wagh | Builder & Founder of UrjaRise</title>
+<meta name="claude:search" content="A cinematic, scroll-driven 3D portfolio telling the story of Varad Namdev Wagh, a teenage self-taught builder from Jalna, India, and founder of UrjaRise. A WebGL camera flies through chapters of his life, with flip cards for projects, a rotating Growth Cards carousel and a four-person team. Similar to a scrollytelling origin story site.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--soft:#f3f5ff;--ink:#16133a;--mute:#4b4a6b;--line:#16133a;
---blue:#2f5bff;--yellow:#ffd23f;--coral:#ff5c7a;--mint:#1fd1a5;--violet:#9b6bff;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12102b;--soft:#1b1840;--ink:#f6f5ff;--mute:#b9b7da;--line:#f6f5ff}}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#07061a;--ink:#f4f2ff;--mute:#b9b6dc;--panel:rgba(22,18,62,.62);--edge:rgba(255,255,255,.16);--navbg:rgba(7,6,26,.7);
+--yellow:#ffd23f;--blue:#3a63ff;--coral:#ff5c7a;--mint:#1fd1a5;--violet:#9b6bff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eceeff;--ink:#16133a;--mute:#4b4a6b;--panel:rgba(255,255,255,.72);--edge:rgba(22,19,58,.18);--navbg:rgba(236,238,255,.75);color-scheme:light}}
+:root[data-theme="dark"]{--bg:#07061a;--ink:#f4f2ff;--mute:#b9b6dc;--panel:rgba(22,18,62,.62);--edge:rgba(255,255,255,.16);--navbg:rgba(7,6,26,.7)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Figtree,system-ui,sans-serif}
-h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.1;letter-spacing:-.02em}
+body{background:radial-gradient(1200px 700px at 80% -10%,rgba(58,99,255,.28),transparent 60%),radial-gradient(900px 600px at 0% 40%,rgba(155,107,255,.18),transparent 60%),var(--bg);color:var(--ink);font:400 1.08rem/1.7 Figtree,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navbg);backdrop-filter:blur(10px);z-index:30}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.05;letter-spacing:-.025em}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
-nav b{font:800 1.3rem 'Bricolage Grotesque',sans-serif}
-nav div{display:flex;gap:6px;flex-wrap:wrap}
-nav a{text-decoration:none;font-weight:700;padding:6px 14px;border-radius:99px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,nav,footer{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 20px 10px;background:var(--navbg);backdrop-filter:blur(10px);gap:10px;flex-wrap:wrap}
+nav b{font:800 1.25rem 'Bricolage Grotesque',sans-serif}
+nav div{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;font-size:.95rem;padding:5px 13px;border-radius:99px}
 nav a:hover{background:var(--yellow);color:#16133a}
-.hero{padding:40px 0 64px}
-.hero h1{font-size:clamp(2.6rem,8vw,5.4rem);font-weight:800;max-width:15ch}
-.hero h1 span{background:var(--yellow);color:#16133a;padding:0 .15em;border-radius:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.hero p.lead{font-size:1.25rem;max-width:56ch;margin:22px 0;color:var(--mute)}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--yellow),var(--coral),var(--violet));z-index:31}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.scene{min-height:100vh;display:flex;align-items:center;perspective:1300px;padding:110px 0 70px}
+.hero{min-height:100vh;display:flex;align-items:center;perspective:1000px;padding:110px 0 60px}
+.hero-in{transform-style:preserve-3d;transition:transform .2s;max-width:760px}
+.hero h1{font-size:clamp(3rem,9vw,6.6rem);font-weight:800;letter-spacing:-.04em;text-shadow:0 0 60px rgba(255,210,63,.25);transform:translateZ(60px)}
+.hero .lead{font-size:1.25rem;max-width:54ch;margin:24px 0 28px;color:var(--mute);transform:translateZ(30px)}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:99px;border:2.5px solid var(--line);background:var(--blue);color:#fff;box-shadow:4px 4px 0 var(--line);cursor:pointer;font-family:inherit;font-size:1rem}
-.btn.alt{background:var(--mint);color:#16133a}
-.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:44px}
-.stat{border:2.5px solid var(--line);border-radius:20px;padding:18px 20px;color:#16133a;box-shadow:5px 5px 0 var(--line)}
-.stat b{display:block;font:800 2.2rem 'Bricolage Grotesque',sans-serif}
-.s1{background:var(--yellow)}.s2{background:var(--mint)}.s3{background:#ffa3b5}.s4{background:#b9a0ff}
-section{padding:56px 0}
-.band{background:var(--soft)}
-h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;margin-bottom:12px}
-.sub{color:var(--mute);max-width:60ch;margin-bottom:32px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chip{border:2px solid var(--line);border-radius:99px;padding:6px 16px;font-weight:700;color:#16133a}
-.chips .chip:nth-child(5n+1){background:var(--yellow)}.chips .chip:nth-child(5n+2){background:var(--mint)}.chips .chip:nth-child(5n+3){background:#ffa3b5}.chips .chip:nth-child(5n+4){background:#a9c0ff}.chips .chip:nth-child(5n){background:#c9b3ff}
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
-.about p{margin-bottom:14px}
-.quote{background:var(--coral);color:#16133a;border:2.5px solid var(--line);border-radius:24px;padding:28px;box-shadow:6px 6px 0 var(--line);font:800 1.6rem/1.2 'Bricolage Grotesque',sans-serif}
-.quote small{display:block;margin-top:12px;font:500 .95rem Figtree,sans-serif}
-.timeline{list-style:none;border-left:4px solid var(--blue);margin-left:10px;padding-left:28px;display:grid;gap:22px}
-.timeline li{position:relative}
-.timeline li::before{content:"";position:absolute;left:-39px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--yellow);border:3px solid var(--line)}
-.timeline time{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:.85rem;border-radius:99px;padding:2px 12px;margin-bottom:4px}
-.timeline h3{font-size:1.3rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
-.card{border:2.5px solid var(--line);border-radius:22px;padding:24px;background:var(--bg);box-shadow:6px 6px 0 var(--line);display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:1.5rem}
-.card p{font-size:1rem}
-.status{align-self:flex-start;font-weight:700;font-size:.85rem;border:2px solid var(--line);border-radius:99px;padding:2px 12px;color:#16133a}
-.live{background:var(--mint)}.lesson-tag{background:var(--yellow)}.active{background:#a9c0ff}
-.learned{margin-top:auto;padding-top:12px;border-top:2px dashed var(--line);font-size:.95rem}
-.card.hero-card{background:var(--blue);color:#fff;grid-column:1/-1}
-.card.hero-card .status{background:var(--yellow)}
-.card.hero-card .learned{border-color:#fff}
-.gc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:6px}
-.gc div{background:#fff;color:#16133a;border-radius:14px;padding:12px 14px;font-weight:700;font-size:.95rem}
-.lesson-box{background:var(--yellow);color:#16133a;border:2.5px solid var(--line);border-radius:24px;padding:32px;box-shadow:6px 6px 0 var(--line);min-height:190px}
-.lesson-box h3{font-size:clamp(1.5rem,3.5vw,2.2rem);margin-bottom:10px}
-.lesson-box .btn{margin-top:18px;background:var(--ink);color:var(--bg);box-shadow:none}
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.member{border:2.5px solid var(--line);border-radius:20px;padding:20px;color:#16133a;box-shadow:5px 5px 0 var(--line)}
-.member i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;border:2.5px solid var(--line);font:800 1.2rem 'Bricolage Grotesque',sans-serif;font-style:normal;margin-bottom:12px}
-.member h3{font-size:1.15rem}.member p{font-size:.95rem}
-.m1{background:var(--yellow)}.m2{background:#a9c0ff}.m3{background:var(--mint)}.m4{background:#c9b3ff}.m5{background:#ffa3b5}.m6{background:#ffc98a}
-.cta{text-align:center;background:var(--violet);color:#16133a;border-radius:32px;border:2.5px solid var(--line);box-shadow:8px 8px 0 var(--line);padding:56px 24px}
-.cta p{max-width:50ch;margin:0 auto 22px}
-.cta .btn{background:var(--yellow);color:#16133a}
-footer{padding:36px 0;text-align:center;color:var(--mute);font-size:.95rem}
-@media(max-width:720px){.about{grid-template-columns:1fr}section{padding:40px 0}}
+.btn{display:inline-block;font:700 1rem Figtree,sans-serif;text-decoration:none;padding:14px 26px;border-radius:99px;border:0;cursor:pointer;background:var(--yellow);color:#16133a;box-shadow:0 8px 0 #b8901a,0 18px 40px rgba(255,210,63,.3);transition:transform .15s,box-shadow .15s}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--edge)}
+.btn:active{transform:translateY(6px);box-shadow:0 2px 0 #b8901a}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:44px;max-width:760px}
+.stat{background:var(--panel);border:1px solid var(--edge);backdrop-filter:blur(12px);border-radius:18px;padding:14px 16px;font-size:.92rem;line-height:1.35}
+.stat b{display:block;font:800 1.9rem 'Bricolage Grotesque',sans-serif;color:var(--yellow)}
+.hint{margin-top:38px;color:var(--mute);font-size:.95rem}
+.panel{width:min(560px,100%);background:var(--panel);border:1px solid var(--edge);backdrop-filter:blur(14px);border-radius:28px;padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.35);will-change:transform,opacity}
+.scene.R .panel{margin-left:auto}
+.when{display:inline-block;font-weight:700;font-size:.9rem;color:#16133a;background:var(--yellow);border-radius:99px;padding:3px 14px;margin-bottom:14px}
+.panel h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800;margin-bottom:16px}
+.panel p{margin-bottom:14px}
+.panel .say{font:italic 400 1.1rem/1.5 Figtree,sans-serif;color:var(--yellow);border-left:3px solid var(--yellow);padding-left:14px;margin:18px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border-radius:99px;padding:4px 14px;font-weight:700;font-size:.92rem;color:#16133a;background:var(--mint)}
+.chip:nth-child(3n+2){background:#ffa3b5}.chip:nth-child(3n+3){background:#b9a0ff}.chip:nth-child(3n+1){background:var(--yellow)}
+section.flat{padding:90px 0;perspective:1300px}
+h2.big{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:800;margin-bottom:10px}
+.sub{color:var(--mute);max-width:58ch;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.tilt{perspective:900px}
+.pt{transform-style:preserve-3d;transition:transform .15s ease-out;height:100%}
+.pc{height:340px;cursor:pointer}
+.pf{position:relative;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+.pc.flip .pf{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:24px;border:1px solid var(--edge);background:var(--panel);backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:8px;overflow:auto;box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.face h3{font-size:1.55rem}
+.face p{font-size:.98rem;line-height:1.55}
+.back{transform:rotateY(180deg);background:var(--yellow);color:#16133a}
+.back h3{font-size:1.2rem}
+.tap{margin-top:auto;font-size:.85rem;color:var(--mute)}
+.st{align-self:flex-start;font-weight:700;font-size:.82rem;border-radius:99px;padding:2px 12px;color:#16133a;background:var(--yellow)}
+.st.live{background:var(--mint)}.st.act{background:#a9c0ff}
+.urja{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,rgba(58,99,255,.55),rgba(155,107,255,.4));border:1px solid var(--edge);border-radius:30px;padding:34px;backdrop-filter:blur(12px);box-shadow:0 30px 80px rgba(58,99,255,.3)}
+.urja h3{font-size:2.4rem;margin:8px 0}
+.urja ul{list-style:none;display:grid;gap:6px;margin:14px 0;font-weight:700}
+.urja .learn{border-top:1px dashed var(--edge);padding-top:12px;font-size:.96rem}
+.stage{perspective:900px;height:300px;display:grid;place-items:center}
+.ring{position:relative;width:150px;height:220px;transform-style:preserve-3d;animation:spin 16s linear infinite}
+.stage:hover .ring{animation-play-state:paused}
+.gcard{position:absolute;inset:0;border-radius:16px;transform:rotateY(calc(var(--i)*90deg)) translateZ(180px);display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#16133a;font:800 1.05rem 'Bricolage Grotesque',sans-serif;border:2px solid rgba(255,255,255,.7);box-shadow:0 0 30px rgba(255,255,255,.2)}
+.gcard span{font-size:2.4rem}.gcard small{font:700 .8rem Figtree,sans-serif}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.lesson{perspective:1000px}
+.lbox{background:var(--yellow);color:#16133a;border-radius:30px;padding:40px;min-height:240px;box-shadow:0 30px 70px rgba(255,210,63,.25);transition:transform .3s,opacity .3s;max-width:760px}
+.lbox.out{transform:rotateY(90deg) translateZ(-80px);opacity:0}
+.lbox h3{font-size:clamp(1.7rem,3.8vw,2.6rem);margin-bottom:12px}
+.lbox .btn{margin-top:22px;background:#16133a;color:#fff;box-shadow:0 6px 0 #000}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.mem{border-radius:24px;padding:26px;color:#16133a;height:100%;box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.mem i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#fff;font:800 1.3rem 'Bricolage Grotesque',sans-serif;font-style:normal;margin-bottom:14px;transform:translateZ(40px);box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.mem h3{font-size:1.25rem;transform:translateZ(25px)}
+.mem p{font-size:.96rem}
+.m1{background:var(--yellow)}.m2{background:#a9c0ff}.m3{background:var(--mint)}.m4{background:#c9b3ff}
+.note{display:inline-block;background:var(--panel);border:1px solid var(--edge);border-radius:99px;padding:3px 14px;font-size:.88rem;color:var(--mute);margin-bottom:12px}
+.cta{text-align:center;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;border-radius:36px;padding:70px 24px;box-shadow:0 40px 100px rgba(58,99,255,.4)}
+.cta h2{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:800;margin-bottom:14px}
+.cta p{max-width:50ch;margin:0 auto 26px}
+footer{padding:40px 20px;text-align:center;color:var(--mute);font-size:.95rem}
+@media(max-width:760px){.urja{grid-template-columns:1fr}.panel{padding:26px}.scene{padding:100px 0 50px}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}.pf,.lbox,.pt{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="bar"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
 <nav>
   <b>Varad ⚡</b>
   <div><a href="#story">Story</a><a href="#projects">Projects</a><a href="#lessons">Lessons</a><a href="#team">Team</a></div>
 </nav>
 
-<header class="hero">
-  <h1>I’m a builder and I <span>build things</span> people can use.</h1>
+<main>
+<header class="hero" data-z="8"><div class="wrap"><div class="hero-in" id="heroin">
+  <h1>I’m a builder and I build things people can use.</h1>
   <p class="lead">Varad Namdev Wagh, from Jalna, Maharashtra. Self-taught coder, serial experimenter, and founder of UrjaRise, a social network built around progress instead of distraction.</p>
-  <div class="btns">
-    <a class="btn" href="https://urjarise.com" target="_blank" rel="noopener">Visit UrjaRise.com</a>
-    <a class="btn alt" href="#story">Read my story</a>
-  </div>
+  <div class="btns"><a class="btn" href="#c1">Enter the story</a><a class="btn alt" href="https://urjarise.com" target="_blank" rel="noopener">Visit UrjaRise.com</a></div>
   <div class="stats">
-    <div class="stat s1"><b>2012</b>Born in Jalna, 7 January</div>
-    <div class="stat s2"><b>6</b>People on the UrjaRise team</div>
-    <div class="stat s3"><b>7+</b>Projects and startup attempts</div>
-    <div class="stat s4"><b>May ’26</b>UrjaRise.com goes live</div>
+    <div class="stat"><b>2012</b>Born in Jalna, 7 January</div>
+    <div class="stat"><b>4</b>People on the UrjaRise team</div>
+    <div class="stat"><b>7+</b>Projects and startup attempts</div>
+    <div class="stat"><b>May ’26</b>UrjaRise.com goes live</div>
   </div>
-</header>
+  <p class="hint">Scroll slowly. The camera moves with you.</p>
+</div></div></header>
+
+<div id="story">
+<div class="scene" id="c1" data-z="0" data-side="L"><div class="wrap" style="width:100%"><article class="panel">
+  <span class="when">Chapter 1 · 2012</span>
+  <h2>A small city with a big question</h2>
+  <p>Varad was born in Jalna on 7 January 2012. Jalna is a tier-3 city, a place where most people follow practical, predictable paths, and everyone seems to know where those paths lead.</p>
+  <p>He grew up in a Marathi family of doctors. His father is a pediatrician and his mother is an Ayurvedic doctor. The route was clear and respectable. But even as a kid, he kept looking toward the edge of the map and wondering what existed outside it.</p>
+  <p>In Junior KG he met Dhairya, a friend who would one day sit beside him, writing code.</p>
+  <p class="say">“Curious about what’s beyond the boundary.”</p>
+</article></div></div>
+
+<div class="scene R" id="c2" data-z="-10" data-side="R"><div class="wrap" style="width:100%"><article class="panel">
+  <span class="when">Chapter 2 · 2020</span>
+  <h2>The old laptop</h2>
+  <p>Then the COVID-19 lockdown arrived. Varad was eight, in third grade, and school moved onto a screen. Online classes put his father’s old Windows 7 Dell laptop into his hands.</p>
+  <p>It was an aging machine, but it was also a doorway. He found the internet, and he has not stopped exploring since.</p>
+  <p>Somewhere along the way he went hunting for GTA Vice City and downloaded a virus instead. Most people would have backed away. It made him more curious, not less: how could something so small break so much?</p>
+  <p class="say">The machine was old. The curiosity was brand new.</p>
+</article></div></div>
+
+<div class="scene" id="c3" data-z="-20" data-side="L"><div class="wrap" style="width:100%"><article class="panel">
+  <span class="when">Chapter 3 · Early experiments</span>
+  <h2>Every door, tried once</h2>
+  <p>Before he knew how to build, he tried to make money online in every way he could find. Some of the doors:</p>
+  <div class="chips"><span class="chip">Print-on-demand</span><span class="chip">Dropshipping</span><span class="chip">Digital products</span><span class="chip">YouTube</span><span class="chip">Canva design</span><span class="chip">Internet marketing</span><span class="chip">Stock-market basics</span><span class="chip">Fiverr</span><span class="chip">Shopify</span><span class="chip">Website building</span></div>
+  <p style="margin-top:16px">Most of them failed. But every failure left something behind, and the pile of small lessons grew into a first big one.</p>
+  <p class="say">“Having an idea and having a business are two completely different things.”</p>
+</article></div></div>
+
+<div class="scene R" id="c4" data-z="-30" data-side="R"><div class="wrap" style="width:100%"><article class="panel">
+  <span class="when">Chapter 4 · 7th grade</span>
+  <h2>Python changed the question</h2>
+  <p>In 7th grade, Varad and Dhairya started learning Python together. Something shifted quietly. He stopped asking “how do I use this?” and started asking “how do I build this?”</p>
+  <p>From there the skills stacked up: websites, Firebase, product design and gamification. He was no longer just a user of the internet. He was becoming someone who made things on it.</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">Websites</span><span class="chip">Firebase</span><span class="chip">Product design</span><span class="chip">Gamification</span><span class="chip">Entrepreneurship</span></div>
+</article></div></div>
+
+<div class="scene" id="c5" data-z="-40" data-side="L"><div class="wrap" style="width:100%"><article class="panel">
+  <span class="when">Chapter 5 · First real build</span>
+  <h2>A website for the family hospital</h2>
+  <p>His parents had a quote of about ₹10,000 for a hospital website. Varad looked at the number and decided to try something different: build it himself.</p>
+  <p>Minakshi Bal Rugnalaya went live on its own domain. For the first time, real people were using something he had made, and it came from a house full of doctors, not a software company.</p>
+  <p class="say">Real people can use what you make.</p>
+</article></div></div>
+
+<div class="scene R" id="c6" data-z="-50" data-side="R"><div class="wrap" style="width:100%"><article class="panel">
+  <span class="when">Chapter 6 · 21 May 2026</span>
+  <h2>UrjaRise.com is born</h2>
+  <p>Softwave, SuperNet, DailyHub and SkillOrigo each ended differently, but together they left him with one question he couldn’t shake: what makes someone come back tomorrow?</p>
+  <p>On 21 May 2026 he bought the domain and launched UrjaRise. Frontend, backend, database, login, hosting and the Growth Cards were all built by him.</p>
+  <p>Then came the harder lesson. A website isn’t a community, and a domain isn’t an audience. Getting people to care is the other half of building.</p>
+</article></div></div>
+
+<div class="scene" id="c7" data-z="-60" data-side="L"><div class="wrap" style="width:100%"><article class="panel">
+  <span class="when">Chapter 7 · October 2026</span>
+  <h2>Starting again, as a team of four</h2>
+  <p>His first Discord team fell apart. It taught him that a server full of names is not a team, and that you can’t code commitment into someone.</p>
+  <p>In October 2026 he chose to try again, with clearer roles this time. Six people joined at first. Two members have since been removed, and today the team is four.</p>
+  <p class="say">Leadership means dividing the work and trusting people.</p>
+</article></div></div>
 </div>
 
-<section class="band" id="about">
-<div class="wrap about">
-  <div>
-    <h2>Curious about what’s beyond the boundary.</h2>
-    <p>I grew up in a Marathi family of doctors. My father is a pediatrician and my mother is an Ayurvedic doctor. Jalna is a tier-3 city where most people follow practical, predictable paths. I always wanted to know what existed outside them.</p>
-    <p>During the COVID-19 lockdown I was eight and in third grade. Online classes put my father’s old Windows 7 Dell laptop in my hands. I found the internet, and I haven’t stopped exploring since.</p>
-    <div class="chips">
-      <span class="chip">Python</span><span class="chip">Websites</span><span class="chip">Firebase</span><span class="chip">Product design</span><span class="chip">Gamification</span><span class="chip">Entrepreneurship</span>
-    </div>
-  </div>
-  <div class="quote">“Having an idea and having a business are two completely different things.”<small>The first big lesson</small></div>
-</div>
-</section>
-
-<section id="story"><div class="wrap">
-  <h2>How I got here</h2>
-  <p class="sub">Not a straight line. Idea, experiment, failure, lesson, new idea.</p>
-  <ul class="timeline">
-    <li><time>2012</time><h3>Born in Jalna</h3><p>Met Dhairya in Junior KG. Years later we would code together.</p></li>
-    <li><time>2020</time><h3>The old laptop</h3><p>Lockdown, online classes, and a Windows 7 Dell. I even downloaded a virus while hunting for GTA Vice City. It made me more curious, not less.</p></li>
-    <li><time>Early experiments</time><h3>Trying every way to make money online</h3><p>Print-on-demand, dropshipping, digital products, YouTube, Canva design, internet marketing, stock-market basics, Fiverr, Shopify and website building. Most failed, and every one taught me something.</p></li>
-    <li><time>7th grade</time><h3>Python changed the question</h3><p>Dhairya and I started learning Python. I stopped asking “how do I use this?” and started asking “how do I build this?”</p></li>
-    <li><time>First real build</time><h3>A website for my family’s hospital</h3><p>My parents had a quote of about ₹10,000 for a hospital website. I decided to build it myself. Minakshi Bal Rugnalaya went live on its own domain.</p></li>
-    <li><time>21 May 2026</time><h3>UrjaRise.com is born</h3><p>I bought the domain and launched. Frontend, backend, database, login, hosting and Growth Cards were all built by me.</p></li>
-    <li><time>October 2026</time><h3>A new six-member team</h3><p>After my first Discord team fell apart, I chose to try again, with clearer roles this time.</p></li>
-  </ul>
-</div></section>
-
-<section class="band" id="projects"><div class="wrap">
-  <h2>Things I’ve built</h2>
-  <p class="sub">Some live, some failed. All of them are why UrjaRise exists.</p>
+<section class="flat" id="projects" data-z="-68"><div class="wrap">
+  <h2 class="big">Things I’ve built</h2>
+  <p class="sub">Some live, some failed. All of them are why UrjaRise exists. Tap a card to flip it and see the lesson.</p>
   <div class="grid">
-    <article class="card hero-card">
-      <span class="status">Live at urjarise.com</span>
-      <h3>UrjaRise</h3>
-      <p>A mix of social network and productivity platform. Track progress, share achievements, build accountability, earn recognition and compete in a positive way. The question behind it: what if social media encouraged progress instead of distraction?</p>
-      <div class="gc">
-        <div>🃏 Collectible Growth Cards</div><div>💎 Card rarities and inventory</div><div>⚡ Urja Points</div><div>🎓 Educational version in progress</div>
+    <article class="urja">
+      <div>
+        <span class="st live">Live at urjarise.com</span>
+        <h3>UrjaRise</h3>
+        <p>A mix of social network and productivity platform. Track progress, share achievements, build accountability, earn recognition and compete in a positive way. The question behind it: what if social media encouraged progress instead of distraction?</p>
+        <ul><li>🃏 Collectible Growth Cards</li><li>💎 Card rarities and inventory</li><li>⚡ Urja Points</li><li>🎓 Educational version in progress</li></ul>
+        <p class="learn"><b>Lesson:</b> A website isn’t a community, and a domain isn’t an audience.</p>
       </div>
-      <p class="learned"><b>Lesson:</b> A website isn’t a community, and a domain isn’t an audience. Getting people to care is the other half of building.</p>
+      <div class="stage" aria-hidden="true"><div class="ring">
+        <div class="gcard" style="--i:0;background:linear-gradient(160deg,#c9d0e6,#8d96b8)"><small>Common</small><span>⚡</span>Growth Card</div>
+        <div class="gcard" style="--i:1;background:linear-gradient(160deg,#a9c0ff,#3a63ff)"><small>Rare</small><span>🚀</span>Growth Card</div>
+        <div class="gcard" style="--i:2;background:linear-gradient(160deg,#d6bfff,#9b6bff)"><small>Epic</small><span>💎</span>Growth Card</div>
+        <div class="gcard" style="--i:3;background:linear-gradient(160deg,#fff0a8,#ffb300)"><small>Legendary</small><span>👑</span>Growth Card</div>
+      </div></div>
     </article>
-    <article class="card"><span class="status live">Live</span><h3>Minakshi Bal Rugnalaya</h3><p>The official website for my family’s hospital, built from scratch instead of paying for it.</p><p class="learned"><b>Lesson:</b> Real people can use what you make.</p></article>
-    <article class="card"><span class="status lesson-tag">Struggled</span><h3>Softwave</h3><p>My first attempt at a real startup, a platform for people starting out in web services. It was also my first serious contact with Firebase and backend code.</p><p class="learned"><b>Lesson:</b> Execution and technical foundations matter more than the idea.</p></article>
-    <article class="card"><span class="status lesson-tag">Too big</span><h3>SuperNet</h3><p>A vision for a parallel digital world where people connect, learn, work and create. It was far beyond my resources, but it taught me to think in ecosystems.</p><p class="learned"><b>Lesson:</b> Think big, then shrink it until it ships.</p></article>
-    <article class="card"><span class="status lesson-tag">First stranger user</span><h3>DailyHub</h3><p>An all-in-one productivity platform for goals, tools and self-improvement. A stranger actually used it, a tiny milestone that felt huge.</p><p class="learned"><b>Lesson:</b> A real user is different from an idea.</p></article>
-    <article class="card"><span class="status lesson-tag">Led to UrjaRise</span><h3>SkillOrigo</h3><p>A way to discover skill-learning opportunities near you. It raised a question I couldn’t shake: what makes someone come back tomorrow?</p><p class="learned"><b>Lesson:</b> Build for return visits: community, identity, progress.</p></article>
+
+    <div class="pc tilt" role="button" tabindex="0" aria-label="Flip card: Minakshi Bal Rugnalaya"><div class="pt"><div class="pf">
+      <div class="face"><span class="st live">Live</span><h3>Minakshi Bal Rugnalaya</h3><p>The official website for my family’s hospital, built from scratch instead of paying for it.</p><span class="tap">Tap to flip</span></div>
+      <div class="face back"><h3>Lesson</h3><p>Real people can use what you make.</p></div></div></div></div>
+
+    <div class="pc tilt" role="button" tabindex="0" aria-label="Flip card: Softwave"><div class="pt"><div class="pf">
+      <div class="face"><span class="st">Struggled</span><h3>Softwave</h3><p>My first attempt at a real startup, a platform for people starting out in web services. It was also my first serious contact with Firebase and backend code.</p><span class="tap">Tap to flip</span></div>
+      <div class="face back"><h3>Lesson</h3><p>Execution and technical foundations matter more than the idea.</p></div></div></div></div>
+
+    <div class="pc tilt" role="button" tabindex="0" aria-label="Flip card: SuperNet"><div class="pt"><div class="pf">
+      <div class="face"><span class="st">Too big</span><h3>SuperNet</h3><p>A vision for a parallel digital world where people connect, learn, work and create. It was far beyond my resources, but it taught me to think in ecosystems.</p><span class="tap">Tap to flip</span></div>
+      <div class="face back"><h3>Lesson</h3><p>Think big, then shrink it until it ships.</p></div></div></div></div>
+
+    <div class="pc tilt" role="button" tabindex="0" aria-label="Flip card: DailyHub"><div class="pt"><div class="pf">
+      <div class="face"><span class="st act">First stranger user</span><h3>DailyHub</h3><p>An all-in-one productivity platform for goals, tools and self-improvement. A stranger actually used it, a tiny milestone that felt huge.</p><span class="tap">Tap to flip</span></div>
+      <div class="face back"><h3>Lesson</h3><p>A real user is different from an idea.</p></div></div></div></div>
+
+    <div class="pc tilt" role="button" tabindex="0" aria-label="Flip card: SkillOrigo"><div class="pt"><div class="pf">
+      <div class="face"><span class="st act">Led to UrjaRise</span><h3>SkillOrigo</h3><p>A way to discover skill-learning opportunities near you. It raised a question I couldn’t shake: what makes someone come back tomorrow?</p><span class="tap">Tap to flip</span></div>
+      <div class="face back"><h3>Lesson</h3><p>Build for return visits: community, identity, progress.</p></div></div></div></div>
   </div>
 </div></section>
 
-<section id="lessons"><div class="wrap">
-  <h2>What failing taught me</h2>
-  <p class="sub">The short version of years of experiments. Tap for another one.</p>
-  <div class="lesson-box" aria-live="polite">
-    <h3 id="lesson-title">A Discord server is not a team.</h3>
-    <p id="lesson-text">A real team needs trust, commitment, communication, reliability and shared goals. You can’t code commitment into someone.</p>
-    <button class="btn" id="lesson-btn" type="button">Show another lesson</button>
+<section class="flat lesson" id="lessons" data-z="-74"><div class="wrap">
+  <h2 class="big">What failing taught me</h2>
+  <p class="sub">The short version of years of experiments. Flip to the next one.</p>
+  <div class="lbox" id="lbox" aria-live="polite">
+    <h3 id="lt">A Discord server is not a team.</h3>
+    <p id="ltx">A real team needs trust, commitment, communication, reliability and shared goals. You can’t code commitment into someone.</p>
+    <button class="btn" id="lb" type="button">Show another lesson</button>
   </div>
 </div></section>
 
-<section class="band" id="team"><div class="wrap">
-  <h2>The UrjaRise team [Note:-This is a timepass, inactive team currently.]</h2>
-  <p class="sub">Developers on one side,. A roster is only the start, so the real work is staying in touch and following through.</p>
+<section class="flat" id="team" data-z="-80"><div class="wrap">
+  <span class="note">This team is inactive right now.</span>
+  <h2 class="big">The UrjaRise team</h2>
+  <p class="sub">Four builders with clearer roles this time. A roster is only the start, so the real work is staying in touch and following through.</p>
   <div class="team">
-    <div class="member m1"><i>VW</i><h3>Varad Wagh</h3><p>Founder, vision and development</p></div>
-    <div class="member m2"><i>DA</i><h3>Dhairya Agrawal</h3><p>Programming and development. Friends since Junior KG.</p></div>
-    <div class="member m3"><i>HB</i><h3>Hansadhwaja Biswal</h3><p>Programming and the educational platform, including a Next.js rebuild.</p></div>
-    <div class="member m4"><i>J</i><h3>Juxaneric</h3><p>Programming and development</p></div>
+    <div class="tilt"><div class="pt"><div class="mem m1"><i>VW</i><h3>Varad Wagh</h3><p>Founder, vision and development</p></div></div></div>
+    <div class="tilt"><div class="pt"><div class="mem m2"><i>DA</i><h3>Dhairya Agrawal</h3><p>Programming and development. Friends since Junior KG.</p></div></div></div>
+    <div class="tilt"><div class="pt"><div class="mem m3"><i>HB</i><h3>Hansadhwaja Biswal</h3><p>Programming and the educational platform, including a Next.js rebuild.</p></div></div></div>
+    <div class="tilt"><div class="pt"><div class="mem m4"><i>J</i><h3>Juxaneric</h3><p>Programming and development</p></div></div></div>
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section class="flat" data-z="-86"><div class="wrap">
   <div class="cta">
     <h2>The story is still being written.</h2>
     <p>UrjaRise may grow, change or find its community. Either way, I’m still finding out what I can build. Come take a look.</p>
     <a class="btn" href="https://urjarise.com" target="_blank" rel="noopener">Try UrjaRise</a>
   </div>
 </div></section>
-
+</main>
 <footer>© 2026 Varad Namdev Wagh. Built in Jalna, Maharashtra.</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const lessons=[
-["A Discord server is not a team.","A real team needs trust, commitment, communication, reliability and shared goals. You can’t code commitment into someone."],
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stops=[...document.querySelectorAll('[data-z]')];
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
+  if(!reduce)document.getElementById('heroin').style.transform=`rotateY(${mx*8}deg) rotateX(${-my*6}deg)`});
+
+/* camera target from scroll: interpolate between each scene's z stop */
+function camZ(){const mid=innerHeight/2,p=stops.map(e=>{const r=e.getBoundingClientRect();return[r.top+r.height/2-mid,+e.dataset.z]});
+  for(let k=0;k<p.length;k++){if(p[k][0]>=0){if(!k)return p[0][1];const a=p[k-1],b=p[k],t=-a[0]/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t}}
+  return p[p.length-1][1]}
+
+/* 3D scroll-linked tilt of story panels + progress bar */
+const panels=[...document.querySelectorAll('.panel')];
+function panelFx(){
+  document.getElementById('bar').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';
+  if(reduce)return;
+  panels.forEach(p=>{const r=p.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight)),s=p.closest('.scene').classList.contains('R')?-1:1;
+    p.style.transform=`rotateX(${d*-12}deg) rotateY(${s*d*16}deg) translateZ(${-Math.abs(d)*140}px)`;
+    p.style.opacity=Math.max(0,1-Math.abs(d)*1.15)})}
+
+/* hover tilt + flip cards */
+document.querySelectorAll('.tilt').forEach(el=>{const t=el.querySelector('.pt');
+  el.addEventListener('pointermove',e=>{if(reduce||e.pointerType==='touch')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg)`});
+  el.addEventListener('pointerleave',()=>t.style.transform='')});
+document.querySelectorAll('.pc').forEach(c=>{const f=()=>c.classList.toggle('flip');
+  c.addEventListener('click',f);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+
+/* lessons */
+const L=[["A Discord server is not a team.","A real team needs trust, commitment, communication, reliability and shared goals. You can’t code commitment into someone."],
 ["An idea is not a business.","Dozens of experiments showed me that execution, customers and persistence are what turn an idea into something real."],
 ["A real user beats a clever idea.","DailyHub’s first stranger user taught me more than months of planning."],
 ["Build something people return to.","SkillOrigo made me ask what brings someone back tomorrow. That question became Growth Cards."],
 ["A website is not a community.","Launching is only half the battle. The other half is convincing people it’s worth their time."],
 ["Someone can like one part of your idea.","That doesn’t mean they share the whole vision. Be clear about what you’re building and who it’s for."],
-["You don’t have to do everything yourself.","Leadership means dividing the work and trusting people, not being the best at every task."]
-];
-let i=0;
-document.getElementById('lesson-btn').addEventListener('click',()=>{
-  i=(i+1)%lessons.length;
-  document.getElementById('lesson-title').textContent=lessons[i][0];
-  document.getElementById('lesson-text').textContent=lessons[i][1];
-});
+["You don’t have to do everything yourself.","Leadership means dividing the work and trusting people, not being the best at every task."]];
+let li=0;const lb=document.getElementById('lbox');
+document.getElementById('lb').addEventListener('click',()=>{lb.classList.add('out');
+  setTimeout(()=>{li=(li+1)%L.length;lt.textContent=L[li][0];ltx.textContent=L[li][1];lb.classList.remove('out')},reduce?0:300)});
+
+/* WebGL world: the camera flies through the story */
+function initGL(){
+  const cv=document.getElementById('gl'),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,220);S.add(C);
+  S.add(new THREE.AmbientLight(0xffffff,.65));
+  const pl=new THREE.PointLight(0xffffff,1.4,70);C.add(pl);
+  const M=(c,e=.25)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:e,roughness:.35,metalness:.3});
+  const W=(c,o=.5)=>new THREE.MeshBasicMaterial({color:c,wireframe:true,transparent:true,opacity:o});
+  const G=(i)=>{const g=new THREE.Group();g.userData={i};S.add(g);objs.push(g);return g},objs=[];
+  const bolt=()=>{const s=new THREE.Shape();[[.6,2],[-1,.1],[-.1,.1],[-.6,-2],[1,.2],[.1,.2]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));
+    return new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.5,bevelEnabled:true,bevelSize:.08,bevelThickness:.08}),M(0xffd23f,.55))};
+  const stopIdx=n=>stops.findIndex(e=>e.id==='c'+n);
+  /* hero: bolt in a wire shell */
+  let g=G(0);g.add(bolt());g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(3,1),W(0x3a63ff,.45)));g.userData.spin=.004;
+  /* ch1: planet = Jalna and the boundary */
+  g=G(stopIdx(1));g.add(new THREE.Mesh(new THREE.SphereGeometry(1.6,40,40),M(0x3a63ff,.2)));
+  const rg=new THREE.Mesh(new THREE.TorusGeometry(2.6,.04,8,90),M(0xffd23f,.8));rg.rotation.x=1.2;g.add(rg);
+  const moon=new THREE.Mesh(new THREE.SphereGeometry(.3,20,20),M(0xff5c7a,.4));g.add(moon);
+  g.userData.tick=t=>{moon.position.set(Math.cos(t)*2.6,Math.sin(t)*.9,Math.sin(t)*2.4)};
+  /* ch2: the old laptop */
+  g=G(stopIdx(2));const base=new THREE.Mesh(new THREE.BoxGeometry(3.4,.18,2.3),M(0x8a8fc7,.1)),scr=new THREE.Mesh(new THREE.BoxGeometry(3.4,2.2,.1),M(0x8a8fc7,.1));
+  scr.position.set(0,1.1,-1.1);scr.rotation.x=-.2;const face=new THREE.Mesh(new THREE.PlaneGeometry(3,1.85),M(0x3a63ff,.9));face.position.set(0,1.1,-1.04);face.rotation.x=-.2;
+  g.add(base,scr,face);g.rotation.x=.25;g.userData.sway=1;
+  /* ch3: many small experiments */
+  g=G(stopIdx(3));const cols=[0xffd23f,0x1fd1a5,0xff5c7a,0x9b6bff,0x3a63ff];
+  for(let k=0;k<16;k++){const m=new THREE.Mesh(k%2?new THREE.BoxGeometry(.7,.7,.7):new THREE.OctahedronGeometry(.5),M(cols[k%5],.3));
+    m.position.set((Math.random()-.5)*5,(Math.random()-.5)*4,(Math.random()-.5)*4);m.userData.r=[Math.random()*.02,Math.random()*.02];g.add(m)}
+  g.userData.kids=1;
+  /* ch4: Python knot */
+  g=G(stopIdx(4));g.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1.5,.38,160,18),M(0x9b6bff,.35)));g.add(new THREE.Mesh(new THREE.TorusKnotGeometry(1.9,.5,80,10),W(0x1fd1a5,.35)));g.userData.spin=.007;
+  /* ch5: hospital cross */
+  g=G(stopIdx(5));const bl=new THREE.Mesh(new THREE.BoxGeometry(3.2,2.2,2.2),M(0xf4f2ff,.08)),bw=new THREE.Mesh(new THREE.BoxGeometry(3.25,2.25,2.25),W(0x1fd1a5,.6));
+  const c1=new THREE.Mesh(new THREE.BoxGeometry(1.4,.4,.3),M(0xff5c7a,.8)),c2=new THREE.Mesh(new THREE.BoxGeometry(.4,1.4,.3),M(0xff5c7a,.8));
+  c1.position.set(0,.2,1.2);c2.position.set(0,.2,1.2);g.add(bl,bw,c1,c2);g.userData.spin=.005;
+  /* ch6: UrjaRise bolt + orbiting Growth Cards */
+  g=G(stopIdx(6));const b2=bolt();b2.scale.setScalar(1.1);g.add(b2);const orb=new THREE.Group();g.add(orb);
+  [0xa9c0ff,0x9b6bff,0xffd23f,0xff5c7a].forEach((c,k)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1,1.45,.05),M(c,.45));const a=k*Math.PI/2;m.position.set(Math.cos(a)*3,0,Math.sin(a)*3);m.rotation.y=-a+Math.PI/2;orb.add(m)});
+  g.userData.tick=t=>{orb.rotation.y=t*.6};g.userData.spin=.004;g.userData.noRot=1;
+  /* ch7: four team spheres */
+  g=G(stopIdx(7));g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.6,1),M(0xffd23f,.9)));
+  const sp=[0xffd23f,0xa9c0ff,0x1fd1a5,0xc9b3ff].map((c,k)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.5,24,24),M(c,.5));g.add(m);return m});
+  g.userData.tick=t=>sp.forEach((m,k)=>{const a=t*.8+k*Math.PI/2;m.position.set(Math.cos(a)*2.4,Math.sin(a*1.3)*.6,Math.sin(a)*2.4)});
+  /* star tunnel */
+  const N=1800,pos=new Float32Array(N*3);for(let k=0;k<N;k++){pos.set([(Math.random()-.5)*50,(Math.random()-.5)*30,20-Math.random()*130],k*3)}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  S.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0xcfd4ff,size:.07,transparent:true,opacity:.8})));
+
+  let k=1;
+  function fit(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();k=Math.min(1,(w/h)/1.5);
+    objs.forEach(o=>{const e=stops[o.userData.i],side=e.dataset.side==='R'?-1:1;
+      o.position.set(side*3.6*k,0,+e.dataset.z-7);if(k<.7)o.position.y=2.2;o.scale.setScalar(k<.7?.65:1)})}
+  addEventListener('resize',fit);fit();
+  let t=0;C.position.z=camZ();
+  function frame(){t+=.016;
+    const tz=camZ();C.position.z+=(tz-C.position.z)*.07;
+    C.position.x+=(mx*1.6-C.position.x)*.05;C.position.y+=(-my*1-C.position.y)*.05;C.lookAt(C.position.x*.3,0,C.position.z-10);
+    objs.forEach(o=>{const u=o.userData;if(u.spin&&!u.noRot)o.rotation.y+=u.spin;if(u.noRot)o.children[0].rotation.y+=.01;
+      if(u.sway)o.rotation.y=Math.sin(t*.6)*.6;if(u.tick)u.tick(t);
+      if(u.kids)o.children.forEach(m=>{m.rotation.x+=m.userData.r[0];m.rotation.y+=m.userData.r[1]});
+      o.position.y=(k<.7?2.2:0)+Math.sin(t+u.i)*.2});
+    R.render(S,C);panelFx();if(!reduce)requestAnimationFrame(frame)}
+  frame();
+  if(reduce)addEventListener('scroll',()=>{C.position.z=camZ();R.render(S,C);panelFx()},{passive:true})}
+if(window.THREE){try{initGL()}catch(e){document.getElementById('gl').remove();addEventListener('scroll',panelFx,{passive:true});panelFx()}}
+else{addEventListener('scroll',panelFx,{passive:true});panelFx()}
 </script>
 </body>
 </html>
